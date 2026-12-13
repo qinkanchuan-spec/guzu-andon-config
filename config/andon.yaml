@@ -1,0 +1,43 @@
+# Andon configuration — edit this file to describe your line.
+workshop: Demo Workshop
+
+stations:
+  - id: ST-01
+    name: Cutting
+  - id: ST-02
+    name: Edging
+  - id: ST-03
+    name: Drilling
+  - id: ST-04
+    name: Sorting
+
+alarms:
+  - code: EQUIP
+    label: Equipment down
+    severity: 1
+  - code: MATERIAL
+    label: Material missing
+    severity: 2
+  - code: QUALITY
+    label: Quality issue
+    severity: 1
+  - code: HELP
+    label: Need operator help
+    severity: 3
+
+# Escalation: after `timeout_min` without acknowledgement, notify `notify`.
+escalation:
+  - severity: 1
+    ack_within_min: 5
+    notify: [supervisor, maintenance]
+  - severity: 2
+    ack_within_min: 10
+    notify: [supervisor, warehouse]
+  - severity: 3
+    ack_within_min: 15
+    notify: [supervisor]
+
+roles:
+  supervisor: {push: terminal}
+  maintenance: {push: terminal}
+  warehouse: {push: terminal}
